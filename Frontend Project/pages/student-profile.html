@@ -1,54 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Profile | Campus Skill Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View a student's teaching skills, learning goals and peer reviews on Campus Skill Hub.">
+  <title>Student profile | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
 </head>
-<body>
+<body data-page="student-profile" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to show student profiles. Please enable JavaScript.</div>
+  </noscript>
 
-    <header class="header">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">🎓</span>
-                <span class="logo-text">Campus Skill Hub</span>
-            </a>
+  <div id="site-header"></div>
 
-            <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
-
-            <nav class="nav-menu">
-                <ul class="nav-list" style="display: flex; gap: 24px;">
-                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
-                    <li><a href="explore.html" class="nav-link">Explore Skills</a></li>
-                    <li><a href="requests.html" class="nav-link">My Requests</a></li>
-                    <li><a href="my-profile.html" class="nav-link">My Profile</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-actions">
-                <!-- Injected via app.js -->
-            </div>
+  <main id="main" class="page">
+    <div id="profile-root">
+      <div class="container">
+        <div class="skeleton-card">
+          <div class="skeleton skeleton--avatar"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text"></div>
         </div>
-    </header>
+      </div>
+    </div>
+  </main>
 
-    <main class="section">
-        <div class="container" id="publicProfileContainer">
-            <!-- Rendered dynamically via js/profile.js -->
-        </div>
-    </main>
+  <div id="site-footer"></div>
 
-    <footer class="footer">
-        <div class="container footer-bottom">
-            <p>&copy; 2026 Campus Skill Hub. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="../js/app.js"></script>
-    <script src="../js/profile.js"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/student-profile.js" defer></script>
 </body>
 </html>

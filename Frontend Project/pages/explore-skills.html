@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse peer-taught skills on Campus Skill Hub and find a student mentor for your next session.">
+  <title>Explore skills | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="explore" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to load the demo skill catalogue. Please enable JavaScript.</div>
+  </noscript>
+
+  <div id="site-header"></div>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="page-head__eyebrow"><span data-icon="compass"></span> Catalogue</span>
+          <h1 class="page-head__title">Explore skills</h1>
+          <p class="page-head__sub">Find a skill, compare peer mentors and send a request. Every listing below comes from the demo seed data.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--outline" href="add-edit-skills.html"><span data-icon="plus"></span> Add a skill you teach</a>
+        </div>
+      </div>
+
+      <div class="explore-toolbar">
+        <div class="search">
+          <span data-icon="search"></span>
+          <label class="sr-only" for="explore-search">Search skills</label>
+          <input class="search__input" id="explore-search" type="search" placeholder="Search skills, categories or keywords" autocomplete="off">
+          <button class="search__clear" id="explore-clear" type="button" aria-label="Clear search" hidden>
+            <span data-icon="x"></span>
+          </button>
+        </div>
+        <div class="explore-toolbar__sort">
+          <label for="sort-select">Sort by</label>
+          <select class="select" id="sort-select">
+            <option value="popular">Most mentors</option>
+            <option value="az">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-scroller" id="category-chips" role="group" aria-label="Filter by category"></div>
+
+      <div class="results-bar">
+        <p id="results-count" aria-live="polite">Loading skills…</p>
+        <button type="button" class="btn btn--ghost btn--sm" data-reset-filters><span data-icon="rotate-ccw"></span> Reset filters</button>
+      </div>
+
+      <div class="skill-grid" id="skills-grid"></div>
+
+      <div class="load-more" id="load-more-wrap" hidden>
+        <button type="button" class="btn btn--outline" id="load-more">Load more</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/explore.js" defer></script>
+</body>
+</html>

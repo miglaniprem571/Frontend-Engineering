@@ -1,103 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings | Campus Skill Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Campus Skill Hub settings: theme, notification preferences, account details and demo data controls.">
+  <title>Settings | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
 </head>
-<body>
+<body data-page="settings" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to apply settings. Please enable JavaScript.</div>
+  </noscript>
 
-    <header class="header">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">🎓</span>
-                <span class="logo-text">Campus Skill Hub</span>
-            </a>
+  <div id="site-header"></div>
 
-            <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="page-head__eyebrow"><span data-icon="settings"></span> Preferences</span>
+          <h1 class="page-head__title">Settings</h1>
+          <p class="page-head__sub">Control how the demo looks and which in-app notifications you receive. Everything is stored in this browser.</p>
+        </div>
+      </div>
 
-            <nav class="nav-menu">
-                <ul class="nav-list" style="display: flex; gap: 24px;">
-                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
-                    <li><a href="explore.html" class="nav-link">Explore Skills</a></li>
-                    <li><a href="requests.html" class="nav-link">My Requests</a></li>
-                    <li><a href="settings.html" class="nav-link active">Settings</a></li>
-                </ul>
-            </nav>
+      <div class="settings-layout">
+        <nav class="panel side-nav" aria-label="Settings sections">
+          <a href="#appearance" aria-current="page"><span data-icon="sun"></span> Appearance</a>
+          <a href="#notifications"><span data-icon="bell"></span> Notifications</a>
+          <a href="#account"><span data-icon="user"></span> Account</a>
+          <a href="#demo-data"><span data-icon="shield"></span> Demo data</a>
+        </nav>
 
-            <div class="nav-actions">
-                <!-- Injected via app.js -->
+        <div>
+          <section class="settings-section" id="appearance" aria-labelledby="appearance-heading">
+            <div class="settings-section__head">
+              <span class="settings-section__icon"><span data-icon="sun"></span></span>
+              <div>
+                <h2 id="appearance-heading">Appearance</h2>
+                <p class="muted">The theme applies immediately and is remembered on this device.</p>
+              </div>
             </div>
-        </div>
-    </header>
-
-    <main class="section flex-center">
-        <div class="container" style="max-width: 680px;">
-            <div class="card" style="padding: 36px;">
-
-                <div style="margin-bottom: 28px;">
-                    <h1 style="font-size: 1.6rem; margin-bottom: 6px;">Account Settings ⚙️</h1>
-                    <p style="color: var(--text-muted); font-size: 0.95rem;">Manage your application preferences, notifications, theme, and account actions.</p>
-                </div>
-
-                <!-- Dark Mode Settings -->
-                <div class="flex-between" style="padding: 20px; background: var(--bg-page); border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--border-color);">
-                    <div>
-                        <strong style="font-size: 1rem; display: block; margin-bottom: 4px;">Dark Mode Theme</strong>
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">Switch between clean light mode and dark theme.</span>
-                    </div>
-                    <button class="btn btn-outline btn-sm" id="darkModeBtn" onclick="toggleDarkMode()">Toggle Theme 🌙</button>
-                </div>
-
-                <!-- Notifications Settings -->
-                <div style="padding: 20px; background: var(--bg-page); border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--border-color);">
-                    <h3 style="font-size: 1rem; margin-bottom: 12px;">Notification Preferences</h3>
-                    <div style="display: flex; flex-direction: column; gap: 12px;">
-                        <label class="checkbox-group">
-                            <input type="checkbox" checked onchange="showToast('Notification preferences updated!', 'info')">
-                            Email alerts when a peer accepts a request
-                        </label>
-                        <label class="checkbox-group">
-                            <input type="checkbox" checked onchange="showToast('Session reminders updated!', 'info')">
-                            Session reminder notifications 24h before meeting
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Account Actions -->
-                <div style="padding: 20px; background: var(--bg-page); border-radius: var(--radius-md); margin-bottom: 24px; border: 1px solid var(--border-color);">
-                    <h3 style="font-size: 1rem; margin-bottom: 12px;">Account Security</h3>
-                    <button class="btn btn-outline btn-sm" onclick="showToast('Password change link sent to college email', 'success')">Change Password 🔒</button>
-                </div>
-
-                <!-- Logout -->
-                <div class="flex-between">
-                    <button class="btn btn-danger btn-full" onclick="handleLogout()">Log Out of Account 🚪</button>
-                </div>
-
+            <div class="setting-row">
+              <div class="setting-row__main">
+                <strong>Dark mode</strong>
+                <span>Use the darker colour palette across every page.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-dark-mode" role="switch" aria-label="Dark mode">
+                <span class="switch__track"></span>
+              </label>
             </div>
-        </div>
-    </main>
+            <div class="setting-row">
+              <div class="setting-row__main">
+                <strong>Theme preview</strong>
+                <span>Switch quickly without opening this page again.</span>
+              </div>
+              <button type="button" class="btn btn--outline btn--sm" data-theme-toggle aria-label="Switch theme">Switch theme</button>
+            </div>
+          </section>
 
-    <footer class="footer">
-        <div class="container footer-bottom">
-            <p>&copy; 2026 Campus Skill Hub. All rights reserved.</p>
-        </div>
-    </footer>
+          <section class="settings-section" id="notifications" aria-labelledby="notifications-heading">
+            <div class="settings-section__head">
+              <span class="settings-section__icon"><span data-icon="bell"></span></span>
+              <div>
+                <h2 id="notifications-heading">Notifications</h2>
+                <p class="muted">These preferences only control in-app demo notifications.</p>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row__main">
+                <strong>New requests</strong>
+                <span>Show a notification when a peer sends you a session request.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notify-request" role="switch" aria-label="Notify me about new requests">
+                <span class="switch__track"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row__main">
+                <strong>Session updates</strong>
+                <span>Show a notification when a session is accepted or changed.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notify-session" role="switch" aria-label="Notify me about session updates">
+                <span class="switch__track"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row__main">
+                <strong>Reviews</strong>
+                <span>Show a notification when someone reviews a completed session.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notify-review" role="switch" aria-label="Notify me about reviews">
+                <span class="switch__track"></span>
+              </label>
+            </div>
+            <div class="alert alert--info mt-4" role="note">
+              <span data-icon="info"></span>
+              <div>This demo has no email, push or SMS notifications. Preferences are stored locally and do not send anything.</div>
+            </div>
+          </section>
 
-    <script src="../js/app.js"></script>
-    <script>
-        function handleLogout() {
-            showToast('Logging out... See you soon!', 'info');
-            setTimeout(() => {
-                window.location.href = 'login.html';
-            }, 1000);
-        }
-    </script>
+          <section class="settings-section" id="account" aria-labelledby="account-heading">
+            <div class="settings-section__head">
+              <span class="settings-section__icon"><span data-icon="user"></span></span>
+              <div>
+                <h2 id="account-heading">Account</h2>
+                <p class="muted">Your demo account details.</p>
+              </div>
+            </div>
+            <div class="account-grid" id="account-info"></div>
+            <div class="cluster mt-4">
+              <a class="btn btn--outline btn--sm" href="edit-profile.html"><span data-icon="edit"></span> Edit profile</a>
+              <a class="btn btn--outline btn--sm" href="my-profile.html"><span data-icon="user"></span> View profile</a>
+              <button type="button" class="btn btn--danger btn--sm" id="logout-button"><span data-icon="logout"></span> Log out</button>
+            </div>
+          </section>
+
+          <section class="settings-section" id="demo-data" aria-labelledby="demo-data-heading">
+            <div class="settings-section__head">
+              <span class="settings-section__icon"><span data-icon="shield"></span></span>
+              <div>
+                <h2 id="demo-data-heading">Demo data</h2>
+                <p class="muted">All data lives in this browser's localStorage under <code>csh_</code> keys.</p>
+              </div>
+            </div>
+            <p class="text-sm muted">Resetting restores the seeded students, skills, requests, reviews and notifications. Your own demo account will be removed and you will be signed in as the demo student.</p>
+            <div class="alert alert--warning mt-4" role="note">
+              <span data-icon="alert-triangle"></span>
+              <div>This cannot be undone. It is useful if the demo state gets confusing while exploring.</div>
+            </div>
+            <button type="button" class="btn btn--danger-solid mt-4" id="reset-demo"><span data-icon="rotate-ccw"></span> Reset demo data</button>
+          </section>
+
+          <section class="settings-section" aria-labelledby="about-heading">
+            <div class="settings-section__head">
+              <span class="settings-section__icon"><span data-icon="info"></span></span>
+              <div>
+                <h2 id="about-heading">About this prototype</h2>
+                <p class="muted">Frontend-only, built with HTML, CSS and vanilla JavaScript.</p>
+              </div>
+            </div>
+            <ul class="stack stack--sm text-sm muted">
+              <li>No backend, database, real authentication, chat or video calling.</li>
+              <li>Passwords are stored in plain text for the demo only.</li>
+              <li>No payments, subscriptions or course selling.</li>
+              <li>Demo account: <code>demo@college.edu</code> / <code>Demo@1234</code></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/settings.js" defer></script>
 </body>
 </html>

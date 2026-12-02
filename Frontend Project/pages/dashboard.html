@@ -1,168 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Campus Skill Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your Campus Skill Hub dashboard: pending requests, upcoming sessions, skills and recommended peers.">
+  <title>Dashboard | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
 </head>
-<body>
+<body data-page="dashboard" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to show your dashboard. Please enable JavaScript.</div>
+  </noscript>
 
-    <header class="header">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">🎓</span>
-                <span class="logo-text">Campus Skill Hub</span>
-            </a>
+  <div id="site-header"></div>
 
-            <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
-
-            <nav class="nav-menu">
-                <ul class="nav-list" style="display: flex; gap: 24px;">
-                    <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
-                    <li><a href="explore.html" class="nav-link">Explore Skills</a></li>
-                    <li><a href="requests.html" class="nav-link">My Requests</a></li>
-                    <li><a href="my-profile.html" class="nav-link">My Profile</a></li>
-                    <li><a href="settings.html" class="nav-link">Settings</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-actions">
-                <!-- Injected via app.js -->
-            </div>
+  <main id="main" class="page">
+    <div class="container stack stack--lg">
+      <section class="greeting" aria-labelledby="dashboard-greeting">
+        <div>
+          <span class="greeting__eyebrow"><span data-icon="sparkles"></span> <span id="dashboard-date"></span></span>
+          <h1 id="dashboard-greeting">Welcome back.</h1>
+          <p id="dashboard-summary">Here is what is happening with your skill exchange.</p>
         </div>
-    </header>
-
-    <main class="section">
-        <div class="container">
-
-            <!-- Greeting Banner -->
-            <div class="card" style="background: linear-gradient(135deg, var(--primary), #6366F1); color: #FFFFFF; padding: 36px; margin-bottom: 32px;">
-                <div class="flex-between" style="flex-wrap: wrap; gap: 20px;">
-                    <div>
-                        <span class="badge badge-purple" style="background: rgba(255,255,255,0.2); color: #FFFFFF; margin-bottom: 12px;">Student Dashboard</span>
-                        <h1 id="userGreeting" style="font-size: 2rem; color: #FFFFFF; margin-bottom: 8px;">Good morning, Prem 👋</h1>
-                        <p style="color: #EEF2FF; font-size: 1rem;">Ready to learn something new or connect with a peer mentor today?</p>
-                    </div>
-                    <div>
-                        <a href="explore.html" class="btn" style="background: #FFFFFF; color: var(--primary);">Explore Skills Now 🔍</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dashboard Stats Grid -->
-            <div class="grid grid-4" style="margin-bottom: 40px;">
-                <div class="card flex-between">
-                    <div>
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">Skills Learning</span>
-                        <h2 style="font-size: 1.8rem; margin-top: 4px;" id="statLearningCount">2</h2>
-                    </div>
-                    <span style="font-size: 2rem;">🚀</span>
-                </div>
-
-                <div class="card flex-between">
-                    <div>
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">Skills Teaching</span>
-                        <h2 style="font-size: 1.8rem; margin-top: 4px;" id="statTeachCount">2</h2>
-                    </div>
-                    <span style="font-size: 2rem;">💻</span>
-                </div>
-
-                <div class="card flex-between">
-                    <div>
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">Pending Requests</span>
-                        <h2 style="font-size: 1.8rem; color: var(--warning); margin-top: 4px;" id="statPendingCount">1</h2>
-                    </div>
-                    <span style="font-size: 2rem;">⏳</span>
-                </div>
-
-                <div class="card flex-between">
-                    <div>
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">Upcoming Sessions</span>
-                        <h2 style="font-size: 1.8rem; color: var(--success); margin-top: 4px;" id="statUpcomingCount">1</h2>
-                    </div>
-                    <span style="font-size: 2rem;">📅</span>
-                </div>
-            </div>
-
-            <!-- Quick Actions Bar -->
-            <div class="card" style="margin-bottom: 40px; padding: 20px;">
-                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Quick Actions</h3>
-                <div class="grid grid-4">
-                    <a href="explore.html" class="btn btn-outline">🔍 Explore Skills</a>
-                    <a href="my-profile.html" class="btn btn-outline">➕ Add a Skill</a>
-                    <a href="requests.html" class="btn btn-outline">📂 View Requests</a>
-                    <a href="edit-profile.html" class="btn btn-outline">✏️ Edit Profile</a>
-                </div>
-            </div>
-
-            <!-- Recommended for You Section -->
-            <div style="margin-bottom: 32px;">
-                <div class="flex-between" style="margin-bottom: 20px;">
-                    <h2>Recommended Peer Mentors</h2>
-                    <a href="explore.html" style="color: var(--primary); font-weight: 600;">View All →</a>
-                </div>
-
-                <div class="grid grid-3" id="dashboardRecommendedGrid">
-                    <!-- Dynamic rendering via inline dashboard script -->
-                </div>
-            </div>
-
+        <div class="greeting__actions">
+          <a class="btn btn--white btn--sm" href="explore-skills.html"><span data-icon="compass"></span> Explore skills</a>
+          <a class="btn btn--outline btn--sm" href="my-requests.html"><span data-icon="inbox"></span> My requests</a>
         </div>
-    </main>
+      </section>
 
-    <footer class="footer">
-        <div class="container footer-bottom">
-            <p>&copy; 2026 Campus Skill Hub. All rights reserved.</p>
+      <section aria-label="Your activity at a glance">
+        <div class="stat-grid">
+          <a class="stat-card" href="edit-profile.html">
+            <div>
+              <span class="stat-card__label">Skills learning</span>
+              <span class="stat-card__value" id="stat-learning">0</span>
+              <span class="stat-card__hint">Goals on your profile</span>
+            </div>
+            <span class="stat-card__icon"><span data-icon="target"></span></span>
+          </a>
+          <a class="stat-card stat-card--success" href="add-edit-skills.html">
+            <div>
+              <span class="stat-card__label">Skills teaching</span>
+              <span class="stat-card__value" id="stat-teaching">0</span>
+              <span class="stat-card__hint">Skills peers can request</span>
+            </div>
+            <span class="stat-card__icon"><span data-icon="book-open"></span></span>
+          </a>
+          <a class="stat-card stat-card--warning" href="my-requests.html?status=Pending">
+            <div>
+              <span class="stat-card__label">Pending requests</span>
+              <span class="stat-card__value" id="stat-pending">0</span>
+              <span class="stat-card__hint">Sent and received</span>
+            </div>
+            <span class="stat-card__icon"><span data-icon="hourglass"></span></span>
+          </a>
+          <a class="stat-card stat-card--purple" href="my-requests.html?status=Accepted">
+            <div>
+              <span class="stat-card__label">Upcoming sessions</span>
+              <span class="stat-card__value" id="stat-upcoming">0</span>
+              <span class="stat-card__hint">Accepted with a future date</span>
+            </div>
+            <span class="stat-card__icon"><span data-icon="calendar"></span></span>
+          </a>
         </div>
-    </footer>
+      </section>
 
-    <script src="../js/app.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const user = getCurrentUser();
-            const requests = getRequests();
+      <section aria-label="Quick actions">
+        <div class="quick-actions">
+          <a class="quick-action" href="explore-skills.html"><span data-icon="compass"></span> Find a peer mentor</a>
+          <a class="quick-action" href="my-requests.html"><span data-icon="inbox"></span> Review requests</a>
+          <a class="quick-action" href="add-edit-skills.html"><span data-icon="plus"></span> Add a teaching skill</a>
+          <a class="quick-action" href="bookmarks.html"><span data-icon="bookmark"></span> Open bookmarks</a>
+        </div>
+      </section>
 
-            // Populate Greeting
-            const greetingEl = document.getElementById('userGreeting');
-            if (greetingEl && user) {
-                greetingEl.textContent = `Good morning, ${user.name.split(' ')[0]} 👋`;
-            }
+      <div class="dash-grid">
+        <div class="stack">
+          <section class="card card--pad" aria-labelledby="pending-heading">
+            <div class="panel-head">
+              <h2 id="pending-heading"><span data-icon="inbox"></span> Pending requests</h2>
+              <a href="my-requests.html">View all</a>
+            </div>
+            <div id="pending-list"></div>
+          </section>
 
-            // Stats
-            if (user) {
-                document.getElementById('statLearningCount').textContent = user.skillsLearn.length;
-                document.getElementById('statTeachCount').textContent = user.skillsTeach.length;
-            }
+          <section class="card card--pad" aria-labelledby="upcoming-heading">
+            <div class="panel-head">
+              <h2 id="upcoming-heading"><span data-icon="calendar"></span> Upcoming sessions</h2>
+              <a href="my-requests.html?status=Accepted">View all</a>
+            </div>
+            <div id="upcoming-list"></div>
+          </section>
 
-            const pending = requests.filter(r => r.status === 'pending').length;
-            const upcoming = requests.filter(r => r.status === 'accepted').length;
+          <section class="card card--pad" aria-labelledby="reviews-heading">
+            <div class="panel-head">
+              <h2 id="reviews-heading"><span data-icon="star"></span> Rate your sessions</h2>
+              <a href="my-requests.html?status=Completed">View completed</a>
+            </div>
+            <div id="review-list"></div>
+          </section>
+        </div>
 
-            document.getElementById('statPendingCount').textContent = pending;
-            document.getElementById('statUpcomingCount').textContent = upcoming;
+        <aside class="stack" aria-label="Your skills">
+          <section class="card card--pad" aria-labelledby="teach-skills-heading">
+            <div class="panel-head">
+              <h2 id="teach-skills-heading"><span data-icon="book-open"></span> Skills I teach</h2>
+              <a href="add-edit-skills.html">Manage</a>
+            </div>
+            <div class="skill-chip-list" id="teach-skills"></div>
+          </section>
 
-            // Render Recommended Students
-            const students = getStudents();
-            const recommendedGrid = document.getElementById('dashboardRecommendedGrid');
-            if (recommendedGrid) {
-                recommendedGrid.innerHTML = students.slice(0, 3).map(student => `
-                    <article class="card student-card" style="text-align: center;">
-                        <div class="avatar" style="background: ${student.avatarBg}; margin: 0 auto 16px auto;">${student.avatar}</div>
-                        <h3 class="student-name">${student.name}</h3>
-                        <p class="student-role">${student.role} • ${student.course}</p>
-                        <div style="margin: 8px 0; color: #F59E0B; font-weight: 600;">⭐ ${student.rating}</div>
-                        <div class="tag-group" style="justify-content: center;">
-                            ${student.skillsTeach.map(s => `<span class="tag">${s}</span>`).join('')}
-                        </div>
-                        <a href="student-profile.html?id=${student.id}" class="btn btn-secondary-btn">View Profile</a>
-                    </article>
-                `).join('');
-            }
-        });
-    </script>
+          <section class="card card--pad" aria-labelledby="learn-skills-heading">
+            <div class="panel-head">
+              <h2 id="learn-skills-heading"><span data-icon="target"></span> Skills I want to learn</h2>
+              <a href="edit-profile.html">Edit</a>
+            </div>
+            <div class="skill-chip-list" id="learn-skills"></div>
+          </section>
+
+          <section class="card card--pad" aria-labelledby="profile-tip-heading">
+            <div class="panel-head">
+              <h2 id="profile-tip-heading"><span data-icon="lightbulb"></span> Profile tip</h2>
+            </div>
+            <p class="text-sm muted">A short bio and at least two teaching skills make it easier for peers to know when to request a session.</p>
+            <a class="btn btn--outline btn--sm mt-3" href="edit-profile.html"><span data-icon="edit"></span> Edit profile</a>
+          </section>
+        </aside>
+      </div>
+
+      <section aria-labelledby="recommended-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="recommended-heading">Recommended peers</h2>
+            <p id="recommended-note">A simple rule-based match, not an AI recommendation.</p>
+          </div>
+          <a class="btn btn--outline btn--sm" href="explore-skills.html">Explore all skills</a>
+        </div>
+        <div class="student-grid" id="recommended-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/dashboard.js" defer></script>
 </body>
 </html>

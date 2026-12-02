@@ -1,121 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request Session | Campus Skill Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send a peer session request to a student mentor on Campus Skill Hub.">
+  <title>Request a session | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
 </head>
-<body>
+<body data-page="request-session" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to send a session request. Please enable JavaScript.</div>
+  </noscript>
 
-    <header class="header">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">🎓</span>
-                <span class="logo-text">Campus Skill Hub</span>
-            </a>
+  <div id="site-header"></div>
 
-            <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  <main id="main" class="page">
+    <div class="container" id="request-root">
+      <div class="page-head">
+        <div>
+          <span class="page-head__eyebrow"><span data-icon="send"></span> New request</span>
+          <h1 class="page-head__title">Request a session</h1>
+          <p class="page-head__sub">Choose a peer, a skill and a preferred slot. The mentor can accept, suggest another time or decline.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--ghost" href="explore-skills.html"><span data-icon="arrow-left"></span> Back to explore</a>
+        </div>
+      </div>
 
-            <nav class="nav-menu">
-                <ul class="nav-list" style="display: flex; gap: 24px;">
-                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
-                    <li><a href="explore.html" class="nav-link">Explore Skills</a></li>
-                    <li><a href="requests.html" class="nav-link">My Requests</a></li>
-                </ul>
-            </nav>
+      <div class="request-layout">
+        <form id="request-form" class="card card--pad" novalidate>
+          <h2 class="mb-4">Session details</h2>
 
-            <div class="nav-actions">
-                <!-- Injected via app.js -->
+          <div class="field">
+            <label class="field__label" for="request-mentor">Peer mentor <span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="request-mentor" required></select>
+            <p class="field__error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="request-skill">Skill <span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="request-skill" required></select>
+            <p class="field__error" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="request-date">Preferred date <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="request-date" type="date" required>
+              <p class="field__error" role="alert"></p>
             </div>
-        </div>
-    </header>
-
-    <main class="section flex-center">
-        <div class="container" style="max-width: 680px;">
-            <div class="card" style="padding: 36px;">
-                
-                <div style="margin-bottom: 24px;">
-                    <h1 style="font-size: 1.6rem; margin-bottom: 6px;">Request a Skill Session 🤝</h1>
-                    <p style="color: var(--text-muted); font-size: 0.95rem;">Propose a date, time, and learning topic with your chosen campus peer.</p>
-                </div>
-
-                <!-- Selected Peer Summary Box -->
-                <div class="card" style="background: var(--bg-page); padding: 16px; margin-bottom: 24px; border: 1px dashed var(--border-color);">
-                    <div style="display: flex; gap: 16px; align-items: center;">
-                        <div class="avatar" id="targetAvatar">AS</div>
-                        <div>
-                            <h3 id="targetStudentName" style="font-size: 1.1rem;">Arjun Sharma</h3>
-                            <p id="targetStudentRole" style="font-size: 0.875rem; color: var(--text-muted);">Frontend Developer • B.Tech CSE</p>
-                        </div>
-                    </div>
-                </div>
-
-                <form id="requestSessionForm">
-                    <div class="form-group">
-                        <label class="form-label" for="requestSkill">Select Skill to Learn</label>
-                        <select id="requestSkill" class="form-select">
-                            <!-- Populated via js/skills.js -->
-                        </select>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" for="requestDate">Preferred Date</label>
-                            <input type="date" id="requestDate" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="requestTime">Preferred Time</label>
-                            <input type="time" id="requestTime" class="form-input" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="requestMode">Learning Mode</label>
-                        <select id="requestMode" class="form-select">
-                            <option value="Online (Google Meet / Zoom)">Online (Google Meet / Zoom)</option>
-                            <option value="Offline (Campus Library)">Offline (Campus Library)</option>
-                            <option value="Offline (Student Center)">Offline (Student Center / Cafeteria)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="requestMessage">Message / Topic Details</label>
-                        <textarea id="requestMessage" class="form-textarea" placeholder="Hi! I want to learn and practice React state management with you during this session."></textarea>
-                    </div>
-
-                    <div class="flex-between" style="margin-top: 24px;">
-                        <a href="javascript:history.back()" class="btn btn-outline">Cancel</a>
-                        <button type="submit" class="btn btn-primary">Send Request 🚀</button>
-                    </div>
-                </form>
-
+            <div class="field">
+              <label class="field__label" for="request-time">Preferred time <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="request-time" type="time" required>
+              <p class="field__error" role="alert"></p>
             </div>
-        </div>
-    </main>
+          </div>
 
-    <footer class="footer">
-        <div class="container footer-bottom">
-            <p>&copy; 2026 Campus Skill Hub. All rights reserved.</p>
-        </div>
-    </footer>
+          <fieldset class="field">
+            <legend class="field__label">Mode</legend>
+            <div class="choice-cards">
+              <label class="choice-card">
+                <input type="radio" name="mode" value="Online" checked>
+                <span class="choice-card__icon"><span data-icon="video"></span></span>
+                <span><strong>Online</strong><small>Meet in a call or shared document</small></span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="mode" value="Offline">
+                <span class="choice-card__icon"><span data-icon="map-pin"></span></span>
+                <span><strong>On campus</strong><small>Meet at the library or a lab</small></span>
+              </label>
+            </div>
+          </fieldset>
 
-    <script src="../js/app.js"></script>
-    <script src="../js/skills.js"></script>
-    <script>
-        // Set default date to tomorrow
-        document.addEventListener('DOMContentLoaded', () => {
-            const dateInput = document.getElementById('requestDate');
-            if (dateInput) {
-                const tomorrow = new Date();
-                tomorrow.setDate(tomorrow.getDate() + 1);
-                dateInput.value = tomorrow.toISOString().split('T')[0];
-            }
-        });
-    </script>
+          <div class="field">
+            <label class="field__label" for="request-message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="textarea" id="request-message" maxlength="400" rows="5" placeholder="What would you like to cover? Mention your current level and one or two specific questions." required></textarea>
+            <span class="char-count" id="message-count">0 / 400</span>
+            <p class="field__hint">A specific message gets a better response. Do not share phone numbers or personal details.</p>
+            <p class="field__error" role="alert"></p>
+          </div>
+
+          <div class="alert alert--info mb-5" role="note">
+            <span data-icon="info"></span>
+            <div>This is a demo request. No notification is sent outside this browser and no real meeting is scheduled.</div>
+          </div>
+
+          <div class="cluster">
+            <button class="btn btn--primary" type="submit"><span data-icon="send"></span> Send request</button>
+            <a class="btn btn--outline" href="explore-skills.html">Cancel</a>
+          </div>
+        </form>
+
+        <aside class="stack" aria-label="Mentor summary">
+          <section class="mentor-summary" id="mentor-summary"></section>
+          <section class="card card--pad">
+            <h2 class="panel__title"><span data-icon="shield"></span> Before you send</h2>
+            <ul class="stack stack--sm text-sm muted">
+              <li>Check the mentor's teaching level and reviews.</li>
+              <li>Propose a date at least a day away where possible.</li>
+              <li>Keep the first session focused on one or two questions.</li>
+              <li>Sessions are free. This demo does not handle payments.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/request-session.js" defer></script>
 </body>
 </html>

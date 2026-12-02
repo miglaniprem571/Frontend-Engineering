@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track sent and received skill session requests on Campus Skill Hub.">
+  <title>My requests | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="my-requests" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to show your requests. Please enable JavaScript.</div>
+  </noscript>
+
+  <div id="site-header"></div>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="page-head__eyebrow"><span data-icon="inbox"></span> Sessions</span>
+          <h1 class="page-head__title">My requests</h1>
+          <p class="page-head__sub">Every request you send or receive appears here. Accept, decline or complete a session to keep the flow moving.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--primary" href="explore-skills.html"><span data-icon="compass"></span> Find a mentor</a>
+        </div>
+      </div>
+
+      <div class="requests-toolbar">
+        <div class="tabs" role="tablist" aria-label="Request direction">
+          <button type="button" class="tab" id="tab-sent" role="tab" aria-selected="true" aria-controls="requests-list" data-view="sent">
+            <span data-icon="send"></span> Sent <span class="count" id="sent-count">0</span>
+          </button>
+          <button type="button" class="tab" id="tab-received" role="tab" aria-selected="false" aria-controls="requests-list" data-view="received">
+            <span data-icon="inbox"></span> Received <span class="count" id="received-count">0</span>
+          </button>
+        </div>
+        <div class="cluster">
+          <label class="text-sm muted" for="status-filter">Status</label>
+          <select class="select" id="status-filter">
+            <option value="All">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Accepted">Accepted</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Completed">Completed</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="request-list" id="requests-list" role="tabpanel" aria-labelledby="tab-sent"></div>
+
+      <section class="demo-tools" aria-labelledby="demo-tools-heading">
+        <div class="demo-tools__head"><span data-icon="zap"></span> <span id="demo-tools-heading">Demo helper</span></div>
+        <p>This prototype has no real mentor on the other side. Use this helper to simulate a mentor accepting one of your pending sent requests so you can continue to session details and completion.</p>
+        <div class="demo-tools__row">
+          <div class="field">
+            <label class="field__label" for="simulate-request">Pending sent request</label>
+            <select class="select" id="simulate-request"></select>
+          </div>
+          <button type="button" class="btn btn--outline" id="simulate-accept"><span data-icon="user-check"></span> Simulate acceptance</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/my-requests.js" defer></script>
+</body>
+</html>

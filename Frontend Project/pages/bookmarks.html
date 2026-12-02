@@ -1,63 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saved Bookmarks | Campus Skill Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your saved students and skills on Campus Skill Hub.">
+  <title>Bookmarks | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
 </head>
-<body>
+<body data-page="bookmarks" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to show bookmarks. Please enable JavaScript.</div>
+  </noscript>
 
-    <header class="header">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">🎓</span>
-                <span class="logo-text">Campus Skill Hub</span>
-            </a>
+  <div id="site-header"></div>
 
-            <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
-
-            <nav class="nav-menu">
-                <ul class="nav-list" style="display: flex; gap: 24px;">
-                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
-                    <li><a href="explore.html" class="nav-link">Explore Skills</a></li>
-                    <li><a href="requests.html" class="nav-link">My Requests</a></li>
-                    <li><a href="bookmarks.html" class="nav-link active">Bookmarks</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-actions">
-                <!-- Injected via app.js -->
-            </div>
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="page-head__eyebrow"><span data-icon="bookmark"></span> Saved for later</span>
+          <h1 class="page-head__title">Bookmarks</h1>
+          <p class="page-head__sub">Keep track of students you might want to learn from and skills you want to explore.</p>
         </div>
-    </header>
-
-    <main class="section">
-        <div class="container">
-
-            <div class="section-header" style="margin-bottom: 32px;">
-                <h1 class="section-title">Saved Student Bookmarks 📌</h1>
-                <p class="section-subtitle">Quickly access peer mentors you have bookmarked for future skill exchange sessions.</p>
-            </div>
-
-            <div class="grid grid-3" id="bookmarksGrid">
-                <!-- Rendered dynamically via js/profile.js -->
-            </div>
-
+        <div class="page-head__actions">
+          <a class="btn btn--outline" href="explore-skills.html"><span data-icon="compass"></span> Explore skills</a>
         </div>
-    </main>
+      </div>
 
-    <footer class="footer">
-        <div class="container footer-bottom">
-            <p>&copy; 2026 Campus Skill Hub. All rights reserved.</p>
-        </div>
-    </footer>
+      <div class="tabs" role="tablist" aria-label="Bookmark type">
+        <button type="button" class="tab" id="tab-students" role="tab" aria-selected="true" aria-controls="bookmarks-panel" data-tab="students">
+          <span data-icon="users"></span> Students <span class="count" id="students-count">0</span>
+        </button>
+        <button type="button" class="tab" id="tab-skills" role="tab" aria-selected="false" aria-controls="bookmarks-panel" data-tab="skills">
+          <span data-icon="book-open"></span> Skills <span class="count" id="skills-count">0</span>
+        </button>
+      </div>
 
-    <script src="../js/app.js"></script>
-    <script src="../js/profile.js"></script>
+      <div id="bookmarks-panel" class="mt-5" role="tabpanel" aria-labelledby="tab-students"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/bookmarks.js" defer></script>
 </body>
 </html>

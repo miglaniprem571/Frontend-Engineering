@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add or remove the skills you can teach and the skills you want to learn on Campus Skill Hub.">
+  <title>Manage skills | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="add-edit-skills" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to manage your skills. Please enable JavaScript.</div>
+  </noscript>
+
+  <div id="site-header"></div>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="page-head__eyebrow"><span data-icon="book-open"></span> Profile</span>
+          <h1 class="page-head__title">Manage skills</h1>
+          <p class="page-head__sub">Choose what you can teach and what you want to learn. Teaching skills appear in Explore Skills with your level.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--ghost" href="my-profile.html"><span data-icon="arrow-left"></span> Back to profile</a>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        <section class="card card--pad" aria-labelledby="teach-list-heading">
+          <div class="profile-section__head">
+            <h2 id="teach-list-heading"><span data-icon="book-open"></span> Skills I teach</h2>
+            <span class="badge badge--neutral" id="teach-count">0</span>
+          </div>
+          <p class="text-sm muted">Peers can send you a session request for any of these skills.</p>
+          <div class="stack stack--sm mt-4" id="teach-skill-list"></div>
+
+          <form id="add-teach-form" class="mt-5" novalidate>
+            <h3 class="mb-3">Add a teaching skill</h3>
+            <div class="field">
+              <label class="field__label" for="teach-skill-select">Skill</label>
+              <select class="select" id="teach-skill-select" required></select>
+              <p class="field__error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="teach-level">Your level</label>
+              <select class="select" id="teach-level">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Expert">Expert</option>
+              </select>
+            </div>
+            <button class="btn btn--primary btn--sm" type="submit"><span data-icon="plus"></span> Add teaching skill</button>
+          </form>
+        </section>
+
+        <section class="card card--pad" aria-labelledby="learn-list-heading">
+          <div class="profile-section__head">
+            <h2 id="learn-list-heading"><span data-icon="target"></span> Skills I want to learn</h2>
+            <span class="badge badge--neutral" id="learn-count">0</span>
+          </div>
+          <p class="text-sm muted">These goals shape the peers recommended on your dashboard.</p>
+          <div class="stack stack--sm mt-4" id="learn-skill-list"></div>
+
+          <form id="add-learn-form" class="mt-5" novalidate>
+            <h3 class="mb-3">Add a learning goal</h3>
+            <div class="field">
+              <label class="field__label" for="learn-skill-select">Skill</label>
+              <select class="select" id="learn-skill-select" required></select>
+              <p class="field__error" role="alert"></p>
+            </div>
+            <button class="btn btn--primary btn--sm" type="submit"><span data-icon="plus"></span> Add learning goal</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="card card--pad mt-6" aria-labelledby="custom-skill-heading">
+        <div class="profile-section__head">
+          <h2 id="custom-skill-heading"><span data-icon="sparkles"></span> Add a custom skill</h2>
+        </div>
+        <p class="text-sm muted">If a skill is missing from the catalogue, add it here. It is saved in this browser for the demo.</p>
+        <form id="custom-skill-form" class="mt-4" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="custom-skill-name">Skill name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="custom-skill-name" type="text" maxlength="40" placeholder="e.g. 3D Modelling" required>
+              <p class="field__error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="custom-skill-category">Category</label>
+              <select class="select" id="custom-skill-category"></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="custom-skill-description">Short description</label>
+              <input class="input" id="custom-skill-description" type="text" maxlength="140" placeholder="What would a peer learn in a session?">
+            </div>
+            <div class="field">
+              <label class="field__label" for="custom-skill-level">Your level</label>
+              <select class="select" id="custom-skill-level">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Expert">Expert</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn--outline" type="submit"><span data-icon="plus"></span> Add custom skill and teach it</button>
+        </form>
+      </section>
+
+      <div class="cluster mt-6">
+        <a class="btn btn--primary" href="my-profile.html"><span data-icon="check"></span> Done</a>
+        <a class="btn btn--outline" href="explore-skills.html">See skills in Explore</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/add-edit-skills.js" defer></script>
+</body>
+</html>

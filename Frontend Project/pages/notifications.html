@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your Campus Skill Hub notifications for requests, sessions and reviews.">
+  <title>Notifications | Campus Skill Hub</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="notifications" data-root="../" data-protected="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-bar">Campus Skill Hub needs JavaScript to show notifications. Please enable JavaScript.</div>
+  </noscript>
+
+  <div id="site-header"></div>
+
+  <main id="main" class="page">
+    <div class="container container--narrow">
+      <div class="notif-toolbar">
+        <div>
+          <span class="page-head__eyebrow"><span data-icon="bell"></span> Notifications</span>
+          <h1 class="page-head__title">Notifications</h1>
+          <p class="muted text-sm" id="notif-summary">Updates about your requests, sessions and reviews.</p>
+        </div>
+        <div class="cluster">
+          <button type="button" class="btn btn--outline btn--sm" id="mark-all-read"><span data-icon="check-check"></span> Mark all as read</button>
+        </div>
+      </div>
+
+      <div id="notif-list"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/validators.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/notifications.js" defer></script>
+</body>
+</html>
